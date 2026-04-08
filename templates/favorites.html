@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Favorites - The Compliment Generator{% endblock %}
+
+{% block content %}
+<div class="container pb-6">
+    <h1 class="page-title">Your Favorites</h1>
+    {% if favorites %}
+    <div class="grid">
+        {% for fav in favorites %}
+        <div class="glass-card list-card">
+            <p class="compliment-text-small">{{ fav.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state glass-card">
+        <p>No favorites yet. Go spread some love and save your favorite ones!</p>
+        <a href="{{ url_for('index') }}" class="action-btn glass-btn">Find Compliments</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
