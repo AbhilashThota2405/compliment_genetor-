@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliment Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Compliment Generator</h1>
+
+  <div id="compliment-card"></div>
+
+  <button id="generate-btn">Generate Compliment</button>
+
+  <div id="custom-input">
+    <input type="text" id="new-compliment" placeholder="Add your compliment">
+    <button id="add-btn">Add</button>
+  </div>
+
+  <div id="favorites-section">
+    <h2>Favorites</h2>
+    <ul id="favorites-list"></ul>
+  </div>
+
+  <script src="features/randomGenerator.js"></script>
+  <script src="features/customInput.js"></script>
+  <script src="features/favorites.js"></script>
+  <script src="features/cardUI.js"></script>
+  <script src="features/shareCompliment.js"></script>
+  <script src="features/dailyNotification.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
