@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}The Compliment Generator{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="glass-nav">
+        <a href="{{ url_for('index') }}" class="logo">The Compliment Generator</a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('favorites') }}">Favorites</a>
+            <button id="nav-add-btn" class="glass-btn small-btn">Add Your Own</button>
+        </div>
+    </nav>
+
+    <!-- Modal for Adding Custom Compliment -->
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close-btn">&times;</span>
+            <h2>Add a Compliment</h2>
+            <p>Share a little positivity with the world.</p>
+            <textarea id="custom-compliment-input" placeholder="You are amazing because..."></textarea>
+            <button id="submit-compliment" class="action-btn glass-btn">Submit</button>
+            <p id="modal-msg" class="hidden"></p>
+        </div>
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Floating AI Bot -->
+    <div id="ai-bot-wrapper">
+        <div id="ai-bot-window" class="glass-card hidden">
+            <div class="bot-header">
+                <h3>Gemini Compliment Bot</h3>
+                <span id="close-bot">&times;</span>
+            </div>
+            <div id="bot-messages">
+                <div class="message bot-message">Hello! I'm here to spread some positivity. How are you doing today?</div>
+            </div>
+            <div class="bot-input-area">
+                <input type="text" id="bot-input" placeholder="Type a message..." />
+                <button id="send-bot-btn" class="glass-btn small-btn">Send</button>
+            </div>
+        </div>
+        <button id="ai-bot-toggle" class="action-btn glass-btn" aria-label="Open AI Bot">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white">
+                <path d="M12 2a1 1 0 0 1 .8.4l8 10a1 1 0 0 1-.8 1.6H17v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-8H4.2a1 1 0 0 1-.8-1.6l8-10A1 1 0 0 1 12 2zm1 14h2v2h-2v-2zm-4 0h2v2H9v-2zm2-9a3 3 0 0 0-3 3h2a1 1 0 0 1 2 0c0 1-2 1.5-2 3.5h2c0-1.5 2-2 2-3.5a3 3 0 0 0-3-3z"/>
+            </svg>
+        </button>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
